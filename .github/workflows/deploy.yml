@@ -269,6 +269,12 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-surfaces209.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/2de4c361ed09f748634165e51a24ae572942d11f/patches/release209/apply-surfaces209.py
           echo "2ac33465607e7dd3b8c9fb7761560f7f8947375a3471951d4a6b027a9170195d  apply-surfaces209.py" | sha256sum --check
           python3 apply-surfaces209.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-envelope210.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/caaf6939473879d178d73a53e985a5c4f43dd147/patches/release210/apply-envelope210.py
+          echo "a3da05fd991137560430603819bc2befa392819b7d7ae52fb0f4cfd7b15323a8  apply-envelope210.py" | sha256sum --check
+          python3 apply-envelope210.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-freeflight211.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/29eaff273b4b1333e8ea258f442137124bf69df2/patches/release211/apply-freeflight211.py
+          echo "c60b89bb546bc6eb6dc5dd739979ff31cf1ae6fd2bcc6508109bf06524f9969c  apply-freeflight211.py" | sha256sum --check
+          python3 apply-freeflight211.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
