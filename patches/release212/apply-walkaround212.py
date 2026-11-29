@@ -1,0 +1,46 @@
+"""Add a ground-level exterior walkaround to free flight."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import zipfile
+
+dist = Path('dist')
+manifest_path = dist / 'data/render-release.json'
+manifest = json.loads(manifest_path.read_text())
+assert manifest['version'] == 211
+import gzip, base64
+files = json.loads(gzip.decompress(base64.b64decode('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')))
+outputs = {}
+for name, (expected, edits) in files.items():
+    path = dist / name
+    if expected:
+        baseline = re.sub(r'(?<=\.js)\?v=[0-9.]+', '', path.read_text())
+        assert hashlib.sha256(baseline.encode()).hexdigest() == expected, name
+        lines = baseline.splitlines(True)
+        for start, end, replacement in reversed(edits):
+            lines[start:end] = [replacement]
+        outputs[name] = ''.join(lines)
+    else:
+        outputs[name] = edits
+for name, text in outputs.items():
+    (dist / name).write_text(text)
+manifest.update(version=212, walkaroundRevision=212)
+release = json.dumps(manifest) + '\n'
+manifest_path.write_text(release)
+Path('data/render-release.json').write_text(release)
+subprocess.run([sys.executable, 'scripts/version-runtime.py'], check=True)
+subprocess.run(['node','--test','tests/walkaround212.test.mjs','tests/free-flight211.test.mjs','tests/terminal-envelope210.test.mjs','tests/source-terminal-finish199.test.js','tests/runway-brakes208.test.mjs','tests/nose-control207.test.mjs','tests/manual-axes206.test.mjs','tests/gear-view205.test.mjs','tests/dreamliner-trucks203.test.mjs','tests/airframe-approach202.test.mjs'], cwd=dist, check=True)
+changed = [*(dist / name for name in files), manifest_path]
+names = {str(p.relative_to(dist)) for p in changed}
+source = dist/'sources/game-source.zip'
+tmp = source.with_suffix('.212.zip')
+with zipfile.ZipFile(source) as old, zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED) as new:
+    for item in old.infolist():
+        if item.filename not in names:
+            new.writestr(item, old.read(item.filename))
+    for path in changed:
+        new.write(path, str(path.relative_to(dist)))
+tmp.replace(source)
