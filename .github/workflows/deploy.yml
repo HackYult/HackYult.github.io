@@ -278,6 +278,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-walkaround212.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/a1bd16b31502903d0a6f53fc72de03b80ed0c902/patches/release212/apply-walkaround212.py
           echo "130d1773d265e9bc78079270a0e1e8632c8ef8b65ac5c8c4eed9551730dba98b  apply-walkaround212.py" | sha256sum --check
           python3 apply-walkaround212.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-approach213.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/a44d4f763c3189c15ee573fbec071865d6f80e72/patches/release213/apply-approach213.py
+          echo "edc17d9cd8f7cf79cee20b7889835433c0b6feea5cf3ab92721d70542cf3468a  apply-approach213.py" | sha256sum --check
+          python3 apply-approach213.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
