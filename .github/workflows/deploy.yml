@@ -293,6 +293,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-session217.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/18cad5e6af59f1ddbfa953f0eac4af6311d5b35d/patches/release217/apply-session217.py
           echo "912e742a8c5595743e8072030b688d5c34ed816a75e6169b898797de166f14b7  apply-session217.py" | sha256sum --check
           python3 apply-session217.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-vectors218.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/4c2ede8ce58ccb1aff4376bf4a8c3acc1c8d229f/patches/release218/apply-vectors218.py
+          echo "3669b95714a7b59bf6b2c31409b8ad666f6648ef661d7e9df17742d926435bae  apply-vectors218.py" | sha256sum --check
+          python3 apply-vectors218.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
