@@ -287,6 +287,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-playback215.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/45ac8e7e3694dc2202511969784454bb51ebf6b0/patches/release215/apply-playback215.py
           echo "0664090ec7679f5fdc45391ae400a48d064234bacdb68ddc94807e6e88e84f50  apply-playback215.py" | sha256sum --check
           python3 apply-playback215.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-navigation216.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/98d775c2adcd39518bba3b05c3c575b3927d0ecd/patches/release216/apply-navigation216.py
+          echo "6105321c45fe90fa489ec93d7139924ad1d254a016e597b3c0008e9e3cd7299b  apply-navigation216.py" | sha256sum --check
+          python3 apply-navigation216.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
