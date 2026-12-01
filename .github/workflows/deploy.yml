@@ -299,6 +299,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-vector-holds219.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/13f7ab12bf6e49b5dc7df6d941e834ceabf47bd8/patches/release219/apply-vector-holds219.py
           echo "af8557fc0fb99c6115c7bd9ab60cd149de148e8577e6c3ed10b38e8347fab1a7  apply-vector-holds219.py" | sha256sum --check
           python3 apply-vector-holds219.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-crossing220.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/85b9a7ee9f4cdf6572bddb12770b27e1562c0e09/patches/release220/apply-crossing220.py
+          echo "0d326fbf5514a8e2670c06d4148850e6437fcd8648ad84ff393a1cf5b575ef36  apply-crossing220.py" | sha256sum --check
+          python3 apply-crossing220.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
