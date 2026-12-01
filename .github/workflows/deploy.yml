@@ -302,6 +302,9 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --output apply-crossing220.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/85b9a7ee9f4cdf6572bddb12770b27e1562c0e09/patches/release220/apply-crossing220.py
           echo "0d326fbf5514a8e2670c06d4148850e6437fcd8648ad84ff393a1cf5b575ef36  apply-crossing220.py" | sha256sum --check
           python3 apply-crossing220.py
+          curl --fail --location --retry 3 --retry-all-errors --output apply-handling221.py https://raw.githubusercontent.com/HackYult/HackYult.github.io/d00c9d05a1d87884e7f5ed124b3cb930df43a475/patches/release221/apply-handling221.py
+          echo "e08f6dce015775dfe8566847d4a16e951c01c32f990defb4560a8bbd88e163b4  apply-handling221.py" | sha256sum --check
+          python3 apply-handling221.py
           test -f dist/index.html
           touch dist/.nojekyll
       - name: Upload game
